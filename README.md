@@ -1,5 +1,7 @@
 # Subject-Independent BCI for Acute Stroke Rehabilitation
 
+> **Verified result:** Cross-subject (LOSO-CV) motor-imagery decoding on Liu et al. (2024) achieved chance-level performance; see `results/` for full numbers.
+
 A motor-imagery (MI) brain-computer interface pipeline that decodes
 imagined left- vs. right-hand grasp from EEG in acute stroke patients,
 evaluated for **subject-independent (zero-calibration) generalization**
