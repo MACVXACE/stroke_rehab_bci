@@ -184,7 +184,7 @@ regimes, all still one-subject-held-out at a time — with real
 | Function | Mechanism | Calibration | Measured acc | Time/fold |
 |---|---|---|---|---|
 | `evaluate_loso_rpa_unsupervised` | `TLCenter`+`TLScale` (manifold) | none | **52.1% ± 6.3%** (baseline 50.7%) | ~0.05s |
-| `evaluate_loso_tangent_space` | `TLCenter`→`TangentSpace`→LDA, no rotation | small (or 0) | not yet run on real data | ~0.05s |
+| `evaluate_loso_tangent_space` | `TLCenter`→`TangentSpace`→LDA, no rotation | small (or 0) | **49.9% ± 7.2%** — near chance | ~0.05s |
 | `evaluate_loso_tsa_rotation` | `TangentSpace`→`TLRotate` (PCA-anchor matching) | small | not yet run on real data | ~0.05-0.1s |
 | `evaluate_loso_rpa_rotation` (alias: `..._supervised`) | full-manifold `TLRotate` (Grassmannian) | small | **38.7% ± 5.6% — severe negative transfer** | ~15-20s |
 
@@ -257,7 +257,7 @@ trials:
 | Function | Front-end | Measured (real cohort) |
 |---|---|---|
 | `evaluate_loso_dcd_rls` | per-channel log-bandpower (no spatial filter) | **48.8%** — near chance |
-| `evaluate_loso_dcd_rls_csp` | CSP (fit per-fold, train-only) → LDA | not yet run on real data |
+| `evaluate_loso_dcd_rls_csp` | CSP (fit per-fold, train-only) → LDA | **51.2%** — near chance (CSP+LDA without the filter: 50.9%) |
 
 ```bash
 python scripts/07_evaluate_dcd_rls.py                       # full cohort, both variants
