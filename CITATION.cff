@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it as below, together with the Liu et al. (2024) dataset paper."
+type: software
+title: "Subject-Independent BCI for Acute Stroke Rehabilitation"
+abstract: >-
+  A motor-imagery brain-computer interface pipeline that decodes imagined left- vs. right-hand grasp
+  from EEG in 50 acute stroke patients (Liu et al., 2024), evaluated without calibration by
+  leave-one-subject-out cross-validation. Cross-subject decoding was at chance level.
+authors:
+  - family-names: Bajpai
+    given-names: Varun
+    orcid: "https://orcid.org/0009-0008-3604-7579"
+license: MIT
+repository-code: "https://github.com/MACVXACE/stroke_rehab_bci"
+references:
+  - type: article
+    title: "An EEG motor imagery dataset for brain computer interface in acute stroke patients"
+    authors:
+      - family-names: Liu
+        given-names: Haijie
+      - family-names: Wei
+        given-names: Penghu
+      - family-names: Wang
+        given-names: Haochong
+      - family-names: Lv
+        given-names: Xiaodong
+      - family-names: Duan
+        given-names: Wei
+      - family-names: Li
+        given-names: Meijie
+      - family-names: Zhao
+        given-names: Yan
+      - family-names: Wang
+        given-names: Qingmei
+      - family-names: Chen
+        given-names: Xinyuan
+      - family-names: Shi
+        given-names: Gaige
+      - family-names: Han
+        given-names: Bo
+      - family-names: Hao
+        given-names: Junwei
+    journal: Scientific Data
+    volume: 11
+    start: 131
+    year: 2024
+    doi: 10.1038/s41597-023-02787-8
+keywords:
+  - EEG
+  - brain-computer interface
+  - motor imagery
+  - acute stroke
+  - leave-one-subject-out cross-validation
+  - Riemannian geometry
