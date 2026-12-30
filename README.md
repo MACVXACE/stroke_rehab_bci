@@ -123,6 +123,14 @@ errors. Exits non-zero if anything fails — fix that before committing
 to the full run. (These 2-subject numbers are a plumbing check only,
 never a valid accuracy estimate.)
 
+The offline tests need no download. They check the DCD-RLS filter and CSP on
+synthetic signals, and that the accuracy tables below match `results/`:
+
+```bash
+pip install pytest
+python -m pytest -q tests
+```
+
 ### 3. Full 50-subject LOSO-CV, checkpointed and resumable
 
 ```bash
