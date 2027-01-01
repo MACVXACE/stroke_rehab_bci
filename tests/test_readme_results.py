@@ -1,8 +1,9 @@
-"""The accuracies in the README's two method tables must match the committed summaries in results/."""
+"""The accuracies in the README's two method tables, and its majority-class baseline, must match results/."""
 import json
 import re
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,3 +27,14 @@ def percentages(function):
 def test_readme_table_matches_results(function, summary, keys):
     assert summary["n_subjects"] == 50
     assert percentages(function) == [f"{100 * summary[key]:.1f}" for key in keys]
+
+
+def test_readme_majority_class_baseline_matches_predictions():
+    files = list((ROOT / "results" / "predictions").glob("subject_*.npz"))
+    assert len(files) == RPA["n_subjects"]
+    splits = {tuple(np.bincount(np.load(f)["y_test"], minlength=2).tolist()) for f in files}
+    assert len(splits) == 1, f"class split differs between subjects: {splits}"
+    left, right = splits.pop()
+    accuracy = 100 * max(left, right) / (left + right)
+    assert (f"scores **{accuracy:.1f}%** for each of the {len(files)} held-out subjects "
+            f"({left} left vs. {right} right trials") in " ".join(README.split())

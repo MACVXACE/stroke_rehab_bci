@@ -208,6 +208,13 @@ python scripts/06_evaluate_rpa.py --run-tsa-rotation      # also try TSA (rotati
 python scripts/06_evaluate_rpa.py --run-full-rotation     # reproduce the negative-transfer result
 ```
 
+**Majority-class baseline:** always guessing the larger class scores
+**51.3%** for each of the 50 held-out subjects (20 left vs. 19 right
+trials, counted from `y_test` in `results/predictions/`). Compare it
+with the rows scored on all 39 trials: unsupervised RPA above and both
+DCD-RLS variants below. The calibrated rows hold some trials back, so
+their split differs.
+
 **Why `evaluate_loso_rpa_rotation` failed:** optimizing a full n×n
 rotation matrix costs n(n-1)/2 free parameters — 406 for 29 channels —
 against only ~8 calibration trials total. Confirmed catastrophic
